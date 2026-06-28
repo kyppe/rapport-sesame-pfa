@@ -1,0 +1,166 @@
+\chapter{Annexes}
+
+\section{Structure du monorepo}
+
+Le projet TalentSwipe est organisé sous forme de monorepo avec la structure suivante :
+
+\begin{lstlisting}[language={},caption={Arborescence du projet},label={lst:arborescence}]
+wasel_app/
+|-- app-mobile/              # Application Flutter
+|   |-- lib/
+|   |   |-- data/            # Constantes et configuration API
+|   |   |-- models/          # Modeles de donnees (9 modeles)
+|   |   |-- screens/         # Ecrans principaux (7 ecrans)
+|   |   |-- theme/           # Theme et styles
+|   |   |-- widgets/         # Widgets reutilisables (8 widgets)
+|   |   |-- main.dart        # Point d'entree
+|   |-- pubspec.yaml
+|
+|-- backend/                  # API Node.js/Express
+|   |-- src/
+|   |   |-- config/           # Configuration (DB, JWT)
+|   |   |-- middleware/       # Auth, admin, RH gates
+|   |   |-- models/           # Schemas Mongoose (9 modeles)
+|   |   |-- routes/           # Routes API (12 modules)
+|   |   |-- services/         # OTP, email
+|   |   |-- websocket/        # Serveur WebSocket
+|   |   |-- app.js            # Configuration Express
+|   |-- server.js             # Point d'entree
+|   |-- package.json
+|
+|-- dashboard-web/            # Dashboard Angular
+|   |-- src/
+|   |   |-- app/
+|   |   |   |-- login/        # Composant de connexion
+|   |   |   |-- admin/        # Dashboard administrateur
+|   |   |   |-- rh/           # Dashboard recruteur
+|   |-- angular.json
+|   |-- package.json
+\end{lstlisting}
+
+\section{Principaux endpoints API}
+
+\begin{longtable}{|p{2cm}|p{4.5cm}|p{5.5cm}|}
+\caption{Liste des endpoints API REST} \label{tab:endpoints} \\
+\hline
+\textbf{Méthode} & \textbf{Endpoint} & \textbf{Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Méthode} & \textbf{Endpoint} & \textbf{Description} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+
+POST & /v1/auth/register & Inscription (candidat ou RH) \\
+\hline
+POST & /v1/auth/login & Connexion (email + mot de passe) \\
+\hline
+POST & /v1/auth/refresh & Rafraîchissement du token \\
+\hline
+GET & /v1/profile/me & Obtenir le profil courant \\
+\hline
+PATCH & /v1/profile/me & Mettre à jour le profil \\
+\hline
+PATCH & /v1/profile/anonymous & Basculer le mode anonyme \\
+\hline
+POST & /v1/profile/avatar & Uploader un avatar \\
+\hline
+POST & /v1/profile/video-pitch & Uploader une vidéo pitch \\
+\hline
+GET & /v1/jobs & Parcourir les offres (paginé, filtré) \\
+\hline
+POST & /v1/jobs & Créer une offre (RH) \\
+\hline
+GET & /v1/candidates & Parcourir les candidats (RH) \\
+\hline
+POST & /v1/swipe & Enregistrer un swipe \\
+\hline
+GET & /v1/messages/threads & Lister les conversations \\
+\hline
+POST & /v1/messages/threads & Créer/obtenir un thread \\
+\hline
+GET & /v1/messages/:threadId & Messages d'un thread \\
+\hline
+POST & /v1/messages/:threadId & Envoyer un message \\
+\hline
+GET & /v1/messages/search-users & Rechercher des utilisateurs \\
+\hline
+GET & /v1/intro/contacts & Recruteurs pour intro \\
+\hline
+GET & /v1/intro/friends & Amis à recommander \\
+\hline
+POST & /v1/intro & Envoyer une introduction \\
+\hline
+PATCH & /v1/intro/:id/accept & Accepter/refuser une intro \\
+\hline
+GET & /v1/notifications & Obtenir les notifications \\
+\hline
+PATCH & /v1/notifications/read-all & Marquer tout comme lu \\
+\hline
+POST & /v1/devices & Enregistrer un token push \\
+\hline
+GET & /v1/rh/jobs & Offres du recruteur \\
+\hline
+GET & /v1/rh/jobs/:id/metrics & Métriques d'une offre \\
+\hline
+GET & /v1/companies & Liste des entreprises \\
+\hline
+GET & /health & Vérification de santé \\
+\hline
+\end{longtable}
+
+\section{Événements WebSocket}
+
+\begin{table}[H]
+\centering
+\caption{Événements WebSocket émis par le serveur}
+\label{tab:ws-events}
+\begin{tabular}{|p{3.5cm}|p{8.5cm}|}
+\hline
+\textbf{Événement} & \textbf{Description} \\
+\hline
+\texttt{new\_match} & Émis aux deux utilisateurs lors d'un match mutuel \\
+\hline
+\texttt{new\_message} & Émis au destinataire lors de la réception d'un nouveau message \\
+\hline
+\texttt{intro\_accepted} & Émis à l'introducteur lorsqu'une introduction est acceptée \\
+\hline
+\texttt{new\_notification} & Émis pour toute nouvelle notification (match, message, intro, vue) \\
+\hline
+\texttt{ping} & Heartbeat serveur émis toutes les 30 secondes \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Widgets Flutter personnalisés}
+
+\begin{table}[H]
+\centering
+\caption{Widgets réutilisables développés}
+\label{tab:widgets}
+\begin{tabular}{|p{3.5cm}|p{8.5cm}|}
+\hline
+\textbf{Widget} & \textbf{Description} \\
+\hline
+\texttt{ScoreRing} & Indicateur circulaire du score d'IA avec animation \\
+\hline
+\texttt{TagChip} & Label coloré pour les compétences et tags \\
+\hline
+\texttt{AvatarCircle} & Cercle avec initiales ou image réseau \\
+\hline
+\texttt{SwipeHintOverlay} & Overlay de direction de swipe (OUI/PASS) \\
+\hline
+\texttt{SectionHeader} & Titre de section avec lien d'action \\
+\hline
+\texttt{GradientButton} & Bouton avec dégradé teal $\rightarrow$ violet \\
+\hline
+\texttt{TalentSwipeLogo} & Widget du logo de la marque \\
+\hline
+\texttt{EmptyState} & Placeholder vide avec icône et message \\
+\hline
+\end{tabular}
+\end{table}

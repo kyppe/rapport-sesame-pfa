@@ -1,0 +1,485 @@
+\chapter{Analyse des besoins et conception}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+Dans ce chapitre, nous allons nous concentrer sur la planification et l'organisation du projet TalentSwipe dans le cadre Scrum. Nous présenterons d'abord la méthodologie de travail adoptée, incluant les rôles de l'équipe, le Product Backlog et la planification des sprints. Ensuite, nous procéderons à l'analyse détaillée des besoins fonctionnels et non fonctionnels, suivie de la conception architecturale et des modélisations UML nécessaires à la réalisation du projet.
+
+\section{Méthodologie de travail : Scrum}
+
+Pour le développement de TalentSwipe, nous avons adopté le framework \textbf{Scrum} \cite{scrum}, un cadre agile itératif et incrémental. Ce choix est motivé par la nature évolutive du projet et la nécessité de livrer des fonctionnalités utilisables à intervalles réguliers tout en intégrant les retours des parties prenantes \cite{agile}.
+
+\subsection{Équipe et rôles}
+
+Notre équipe est composée de quatre étudiants, formant le noyau central de l'équipe de développement. En tant que membres de l'équipe, nous sommes chargés de la conception, du développement et de la mise en \oe uvre des fonctionnalités du projet.
+
+\begin{table}[H]
+\centering
+\caption{Composition de l'équipe Scrum}
+\label{tab:equipe-scrum}
+\begin{tabular}{|p{3.5cm}|p{4cm}|p{4.5cm}|}
+\hline
+\textbf{Rôle Scrum} & \textbf{Membre(s)} & \textbf{Responsabilités} \\
+\hline
+Équipe de développement & Ghaith Ben Tanfous, Jamila Jemma, Amine Mzoughi, Eya Adouani & Conception, développement et tests de la solution \\
+\hline
+Scrum Master & Encadrant SESAME & Faciliter les interactions, garantir le respect des pratiques Scrum \\
+\hline
+Product Owner & Encadrant Entreprise & Représenter les parties prenantes, prioriser le backlog produit \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Product Backlog}
+
+Avant d'entamer notre premier sprint, il est essentiel de définir le \textbf{Product Backlog}, qui représente une liste ordonnée de toutes les fonctionnalités essentielles pour le produit. Ce Backlog reste en place tout au long du développement et sert comme guide directeur pour l'équipe. Les fonctionnalités ont été identifiées à partir de l'analyse des besoins du marché tunisien et estimées en complexité en utilisant la technique du \textbf{Planning Poker}, en se basant sur la suite de Fibonacci (1, 2, 3, 5, 8, 13, 21).
+
+\begin{table}[H]
+\centering
+\caption{Product Backlog complet de TalentSwipe}
+\label{tab:product-backlog}
+\begin{tabular}{|p{1cm}|p{6.5cm}|p{1.8cm}|p{2cm}|}
+\hline
+\textbf{ID} & \textbf{User Story (En tant que\ldots{} je veux\ldots{} afin de\ldots)} & \textbf{Priorité} & \textbf{Complexité} \\
+\hline
+US-01 & En tant que candidat, je veux m'inscrire et créer mon profil afin de commencer à utiliser la plateforme. & Élevée & 5 \\
+\hline
+US-02 & En tant que recruteur, je veux m'inscrire et créer mon profil entreprise afin de publier des offres d'emploi. & Élevée & 5 \\
+\hline
+US-03 & En tant qu'utilisateur, je veux me connecter avec email et mot de passe afin d'accéder à mon compte de manière sécurisée. & Élevée & 3 \\
+\hline
+US-04 & En tant que candidat, je veux parcourir les offres d'emploi par swipe afin de trouver des opportunités qui me correspondent. & Élevée & 8 \\
+\hline
+US-05 & En tant que recruteur, je veux parcourir les profils candidats par swipe afin de trouver des talents adaptés à mes offres. & Élevée & 8 \\
+\hline
+US-06 & En tant qu'utilisateur, je veux voir un score de compatibilité IA sur chaque carte afin d'évaluer la pertinence du profil ou de l'offre. & Élevée & 13 \\
+\hline
+US-07 & En tant qu'utilisateur, je veux être notifié d'un match mutuel afin de commencer une conversation avec mon match. & Élevée & 5 \\
+\hline
+US-08 & En tant qu'utilisateur, je veux envoyer et recevoir des messages en temps réel afin de communiquer avec mes matchs. & Élevée & 8 \\
+\hline
+US-09 & En tant qu'utilisateur, je veux voir mes conversations avec un indicateur en ligne/hors ligne afin de connaître la disponibilité de mes contacts. & Moyenne & 5 \\
+\hline
+US-10 & En tant que candidat, je veux modifier mon profil (compétences, titre, avatar, vidéo pitch) afin de mettre à jour mes informations professionnelles. & Moyenne & 5 \\
+\hline
+US-11 & En tant que candidat, je veux envoyer une introduction chaleureuse à un recruteur via un ami afin d'élargir mon réseau professionnel. & Moyenne & 8 \\
+\hline
+US-12 & En tant que candidat, je veux activer le mode anonyme afin de protéger mon identité lors de la recherche d'emploi. & Moyenne & 3 \\
+\hline
+US-13 & En tant que recruteur, je veux créer et publier des offres d'emploi afin d'attirer des candidats qualifiés. & Élevée & 5 \\
+\hline
+US-14 & En tant qu'administrateur, je veux approuver les comptes recruteurs et gérer les utilisateurs via un dashboard web afin de garantir la qualité de la plateforme. & Élevée & 8 \\
+\hline
+US-15 & En tant que recruteur, je veux consulter les métriques de mes offres (vues, likes, matchs) via le dashboard afin d'optimiser mes recrutements. & Moyenne & 5 \\
+\hline
+\multicolumn{3}{|r|}{\textbf{Total des points de complexité}} & \textbf{96} \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Planification des Sprints}
+
+Nous avons opté de planifier le développement de notre projet sous forme de \textbf{trois sprints} d'une durée de quatre semaines chacun, ce qui permet de livrer des fonctionnalités de manière itérative et continue. Chaque sprint suit un cycle de conception, développement et tests.
+
+% TODO: Ajouter le diagramme de planification des sprints (voir diagrams/06_sprint_planning.md)
+% \begin{figure}[H]
+%   \centering
+%   \includegraphics[width=0.95\textwidth]{assets/sprint-planning.png}
+%   \caption{Planification des sprints du projet}
+%   \label{fig:sprint-planning}
+% \end{figure}
+
+\subsubsection{Sprint 1 : Authentification, Profils et Onboarding}
+
+L'objectif du premier sprint est de mettre en place les fondations de la plateforme : le système d'authentification, la gestion des profils utilisateurs et l'onboarding.
+
+\begin{table}[H]
+\centering
+\caption{Sprint Backlog --- Sprint 1}
+\label{tab:sprint1-backlog}
+\begin{tabular}{|p{7cm}|p{2cm}|p{2.5cm}|}
+\hline
+\textbf{User Story} & \textbf{Complexité} & \textbf{Statut} \\
+\hline
+US-01 : Inscription candidat et création de profil & 5 & Terminé \\
+\hline
+US-02 : Inscription recruteur et profil entreprise & 5 & Terminé \\
+\hline
+US-03 : Connexion email/mot de passe (JWT) & 3 & Terminé \\
+\hline
+US-10 : Modification du profil (compétences, avatar, vidéo) & 5 & Terminé \\
+\hline
+US-12 : Activation du mode anonyme & 3 & Terminé \\
+\hline
+US-13 : Création et publication d'offres d'emploi & 5 & Terminé \\
+\hline
+\multicolumn{1}{|r|}{\textbf{Total points abattus}} & \textbf{26} & \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Sprint 2 : Core Matching, Swipe et Score IA}
+
+Le deuxième sprint se concentre sur le c\oe ur fonctionnel de l'application : le système de swipe, le matching mutuel, le score de compatibilité IA et les fonctionnalités sociales.
+
+\begin{table}[H]
+\centering
+\caption{Sprint Backlog --- Sprint 2}
+\label{tab:sprint2-backlog}
+\begin{tabular}{|p{7cm}|p{2cm}|p{2.5cm}|}
+\hline
+\textbf{User Story} & \textbf{Complexité} & \textbf{Statut} \\
+\hline
+US-04 : Parcours des offres d'emploi par swipe (candidat) & 8 & Terminé \\
+\hline
+US-05 : Parcours des profils candidats par swipe (recruteur) & 8 & Terminé \\
+\hline
+US-06 : Score de compatibilité IA sur chaque carte & 13 & Terminé \\
+\hline
+US-07 : Notification de match mutuel & 5 & Terminé \\
+\hline
+US-11 : Introductions chaleureuses (Warm Intro) & 8 & Terminé \\
+\hline
+US-14 : Dashboard admin --- approbation et gestion utilisateurs & 8 & Terminé \\
+\hline
+\multicolumn{1}{|r|}{\textbf{Total points abattus}} & \textbf{50} & \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Sprint 3 : Messagerie, Dashboard RH et Notifications}
+
+Le troisième sprint finalise la plateforme avec la messagerie en temps réel, le dashboard recruteur et les notifications.
+
+\begin{table}[H]
+\centering
+\caption{Sprint Backlog --- Sprint 3}
+\label{tab:sprint3-backlog}
+\begin{tabular}{|p{7cm}|p{2cm}|p{2.5cm}|}
+\hline
+\textbf{User Story} & \textbf{Complexité} & \textbf{Statut} \\
+\hline
+US-08 : Messagerie en temps réel (WebSocket) & 8 & Terminé \\
+\hline
+US-09 : Conversations avec indicateur en ligne/hors ligne & 5 & Terminé \\
+\hline
+US-15 : Dashboard RH --- métriques des offres & 5 & Terminé \\
+\hline
+Notifications push et in-app & 2 & Terminé \\
+\hline
+\multicolumn{1}{|r|}{\textbf{Total points abattus}} & \textbf{20} & \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Analyse des besoins}
+
+L'analyse des besoins constitue une étape fondamentale dans le cycle de développement logiciel. Elle permet de définir clairement les fonctionnalités attendues et les contraintes à respecter. Cette analyse a été réalisée à partir de l'étude de l'existant, des entretiens avec les parties prenantes et de la compréhension du marché cible tunisien.
+
+\subsection{Identification des acteurs}
+
+Le système TalentSwipe identifie trois types d'acteurs principaux :
+
+\begin{table}[H]
+\centering
+\caption{Acteurs du système TalentSwipe}
+\label{tab:acteurs}
+\begin{tabular}{|p{3cm}|p{9cm}|}
+\hline
+\textbf{Acteur} & \textbf{Description} \\
+\hline
+Candidat & Utilisateur en recherche d'emploi, consulte les offres par swipe, gère son profil et communique avec les recruteurs après un match \\
+\hline
+Recruteur (RH) & Professionnel des ressources humaines, publie des offres, parcourt les profils candidats par swipe, gère les matchs et communique avec les candidats \\
+\hline
+Administrateur & Gestionnaire de la plateforme, approuve les comptes recruteurs, supervise les utilisateurs et les statistiques globales \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Besoins fonctionnels}
+
+Les besoins fonctionnels ont été regroupés par module :
+
+\subsubsection{Module Authentification et Onboarding}
+\begin{itemize}
+    \item Inscription avec choix du mode (Candidat / Recruteur RH)
+    \item Inscription candidat : prénom, nom, email, mot de passe, localisation, sélection d'avatar
+    \item Inscription recruteur : champs candidat + URL LinkedIn + sélection de l'entreprise (depuis une liste existante ou ajout personnalisé)
+    \item Connexion par email et mot de passe avec génération de tokens JWT (access + refresh)
+    \item Rafraîchissement automatique des tokens via intercepteur Dio
+    \item Écran d'attente de validation pour les comptes recruteurs non approuvés
+    \item Stockage sécurisé des tokens via \texttt{flutter\_secure\_storage}
+\end{itemize}
+
+\subsubsection{Module Swipe et Matching}
+\begin{itemize}
+    \item Affichage des offres d'emploi (mode candidat) ou des profils candidats (mode recruteur) sous forme de cartes empilées
+    \item Mécanisme de swipe gestuel : gauche (passer), droite (liker), super-like (bouton étoile)
+    \item Animations fluides avec feedback haptique
+    \item Overlays visuels « OUI » (vert) et « PASS » (rose) pendant le swipe
+    \item Détection automatique de match mutuel côté serveur
+    \item Écran de célébration du match avec confettis et animations
+    \item Système de filtres : localisation, compétences/tags, offres à distance uniquement
+    \item Score d'IA affiché sur chaque carte (préparé pour un futur algorithme de recommandation)
+    \item Pré-chargement automatique des cartes suivantes (pagination)
+\end{itemize}
+
+\subsubsection{Module Messagerie}
+\begin{itemize}
+    \item Liste des conversations avec aperçu du dernier message, horodatage et badge de messages non lus
+    \item Recherche d'utilisateurs pour initier une nouvelle conversation
+    \item Interface de chat avec bulles de messages stylisées (envoyé en teal, reçu en sombre)
+    \item Envoi optimiste des messages (affichage immédiat avant confirmation serveur)
+    \item Réception en temps réel via WebSocket (événements \texttt{new\_message})
+    \item Options de contact : voir le profil, bloquer, signaler
+    \item Affichage du statut en ligne des contacts
+\end{itemize}
+
+\subsubsection{Module Introductions Chaleureuses (Warm Intro)}
+\begin{itemize}
+    \item Liste des recruteurs disponibles pour une introduction
+    \item Affichage des connexions mutuelles par recruteur
+    \item Sélection d'un ami à recommander via un sélecteur recherchable
+    \item Envoi d'une introduction avec note personnalisée
+    \item Système de crédits : +50 crédits TalentSwipe par introduction acceptée
+\end{itemize}
+
+\subsubsection{Module Profil}
+\begin{itemize}
+    \item En-tête de profil avec avatar animé et dégradé de couleurs
+    \item Édition du profil : nom, titre, localisation
+    \item Statistiques : score IA, nombre de crédits, nombre de matchs
+    \item Gestion des compétences : ajout/suppression de tags
+    \item Upload de vidéo pitch (préparé, upload simulé)
+    \item Mode anonyme : masquer son identité auprès des recruteurs
+    \item Changement de mode (candidat $\leftrightarrow$ recruteur)
+    \item Déconnexion avec confirmation
+\end{itemize}
+
+\subsubsection{Module Administration (Dashboard Web)}
+\begin{itemize}
+    \item Tableau de bord administrateur avec liste des utilisateurs
+    \item Filtres par type : tous, candidats, recruteurs
+    \item Recherche par nom, email ou entreprise
+    \item Approbation des comptes recruteurs en attente
+    \item Statistiques globales : nombre total d'utilisateurs, candidats, recruteurs
+\end{itemize}
+
+\subsubsection{Module RH (Dashboard Web)}
+\begin{itemize}
+    \item Sidebar avec liste des offres d'emploi publiées
+    \item Métriques par offre : vues, likes, passes, matchs
+    \item Onglets détaillés : matchs, likes, passes avec informations candidat
+    \item Publication de nouvelles offres via formulaire modal
+\end{itemize}
+
+\subsection{Besoins non fonctionnels}
+
+\begin{table}[H]
+\centering
+\caption{Besoins non fonctionnels}
+\label{tab:besoins-non-fonctionnels}
+\begin{tabular}{|p{3.5cm}|p{8.5cm}|}
+\hline
+\textbf{Catégorie} & \textbf{Description} \\
+\hline
+Performance & Temps de réponse API < 500ms, animations à 60 FPS sur mobile \\
+\hline
+Sécurité & Authentification JWT, stockage sécurisé des tokens, validation des entrées, rate limiting (100 swipes/heure) \\
+\hline
+Ergonomie & Interface intuitive avec thème sombre, typographie Space Grotesk (mobile) et Outfit (web), glassmorphisme \\
+\hline
+Portabilité & Application mobile cross-platform (iOS/Android), dashboard web responsive \\
+\hline
+Scalabilité & Architecture modulaire, base NoSQL (MongoDB), support multi-connexions WebSocket \\
+\hline
+Fiabilité & Gestion des erreurs côté serveur et client, reconnexion WebSocket automatique \\
+\hline
+Disponibilité & Architecture client-serveur permettant un déploiement indépendant \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Conception}
+
+\subsection{Architecture globale}
+
+TalentSwipe adopte une architecture \textbf{client-serveur à trois tiers} :
+
+\begin{enumerate}
+    \item \textbf{Couche Présentation} : Application Flutter (mobile) + Dashboard Angular (web)
+    \item \textbf{Couche Métier} : API RESTful Node.js/Express + WebSocket Server
+    \item \textbf{Couche Données} : Base de données MongoDB
+\end{enumerate}
+
+% TODO: Ajouter un diagramme d'architecture si disponible
+% \begin{figure}[H]
+%   \centering
+%   \includegraphics[width=0.9\textwidth]{assets/architecture-globale.png}
+%   \caption{Architecture globale de TalentSwipe}
+%   \label{fig:architecture}
+% \end{figure}
+
+\subsection{Diagramme de cas d'utilisation}
+
+Le diagramme de cas d'utilisation ci-dessous représente les principales interactions des trois acteurs avec le système.
+
+% TODO: Ajouter le diagramme UML de cas d'utilisation
+% \begin{figure}[H]
+%   \centering
+%   \includegraphics[width=0.95\textwidth]{assets/use-case-diagram.png}
+%   \caption{Diagramme de cas d'utilisation général}
+%   \label{fig:use-case}
+% \end{figure}
+
+Les principaux cas d'utilisation identifiés sont :
+
+\begin{table}[H]
+\centering
+\caption{Cas d'utilisation par acteur}
+\label{tab:use-cases}
+\begin{tabular}{|p{3cm}|p{9cm}|}
+\hline
+\textbf{Acteur} & \textbf{Cas d'utilisation} \\
+\hline
+Candidat & S'inscrire, se connecter, parcourir les offres (swipe), consulter les détails d'une offre, filtrer les offres, recevoir un match, envoyer un message, gérer son profil, activer le mode anonyme, envoyer une introduction chaleureuse \\
+\hline
+Recruteur (RH) & S'inscrire, se connecter, parcourir les candidats (swipe), publier une offre, consulter les métriques, recevoir un match, envoyer un message, accepter/refuser une introduction \\
+\hline
+Administrateur & Se connecter, consulter la liste des utilisateurs, approuver un compte recruteur, consulter les statistiques \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Diagramme de classes}
+
+Le modèle de données de TalentSwipe repose sur 9 entités principales stockées dans MongoDB :
+
+% TODO: Ajouter le diagramme de classes UML
+% \begin{figure}[H]
+%   \centering
+%   \includegraphics[width=0.95\textwidth]{assets/class-diagram.png}
+%   \caption{Diagramme de classes}
+%   \label{fig:class-diagram}
+% \end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Modèles de données principaux}
+\label{tab:modeles}
+\begin{tabular}{|p{2.8cm}|p{5.5cm}|p{3.7cm}|}
+\hline
+\textbf{Modèle} & \textbf{Champs principaux} & \textbf{Rôle} \\
+\hline
+User & email, password, name, mode (candidat/rh), skills[], is\_approved, is\_anonymous, ai\_score, talentswipe\_credits & Comptes utilisateurs \\
+\hline
+JobOffer & recruiter\_id, company, role, description, salary, location, is\_remote, tags[] & Offres d'emploi \\
+\hline
+Swipe & swiper\_id, target\_id, target\_type, direction (left/right/super) & Actions de swipe \\
+\hline
+Match & candidate\_id, recruiter\_id, job\_id, ai\_score & Matchs mutuels \\
+\hline
+MessageThread & match\_id, participants[] & Conteneur de conversation \\
+\hline
+Message & thread\_id, sender\_id, content, is\_read & Messages individuels \\
+\hline
+WarmIntro & introducer\_id, friend\_id, recruiter\_id, personal\_note, status & Introductions chaleureuses \\
+\hline
+Notification & user\_id, type, title, body, is\_read & Notifications in-app \\
+\hline
+Device & user\_id, fcm\_token, platform & Tokens push notification \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Diagrammes de séquence}
+
+\subsubsection{Séquence de matching}
+
+Le processus de matching constitue le c\oe ur fonctionnel de TalentSwipe :
+
+\begin{enumerate}
+    \item L'utilisateur A effectue un swipe droit sur l'utilisateur/offre B
+    \item Le client envoie \texttt{POST /v1/swipe} avec \texttt{direction: right}
+    \item Le serveur vérifie le rate limiting (100 swipes/heure)
+    \item Le serveur enregistre le swipe et vérifie l'existence d'un swipe réciproque
+    \item Si un swipe réciproque existe :
+    \begin{itemize}
+        \item Création d'un objet Match
+        \item Création automatique d'un MessageThread
+        \item Envoi de notifications aux deux parties
+        \item Broadcast WebSocket (\texttt{new\_match})
+    \end{itemize}
+    \item Le client reçoit \texttt{matched: true} et affiche l'écran de célébration
+\end{enumerate}
+
+% TODO: Ajouter le diagramme de séquence
+% \begin{figure}[H]
+%   \centering
+%   \includegraphics[width=0.85\textwidth]{assets/sequence-matching.png}
+%   \caption{Diagramme de séquence --- Processus de matching}
+%   \label{fig:seq-matching}
+% \end{figure}
+
+\subsubsection{Séquence de messagerie en temps réel}
+
+\begin{enumerate}
+    \item L'utilisateur A envoie un message via \texttt{POST /v1/messages/:threadId}
+    \item Le serveur enregistre le message en base
+    \item Le serveur crée une notification pour l'utilisateur B
+    \item Le serveur diffuse l'événement \texttt{new\_message} via WebSocket
+    \item Le client de l'utilisateur B reçoit le message en temps réel
+    \item Le thread est mis à jour avec le dernier message et le compteur non lu
+\end{enumerate}
+
+% TODO: Ajouter le diagramme de séquence de messagerie
+% \begin{figure}[H]
+%   \centering
+%   \includegraphics[width=0.85\textwidth]{assets/sequence-messaging.png}
+%   \caption{Diagramme de séquence --- Messagerie temps réel}
+%   \label{fig:seq-messaging}
+% \end{figure}
+
+\subsection{Architecture de l'API REST}
+
+L'API RESTful est organisée en modules de routes :
+
+\begin{table}[H]
+\centering
+\caption{Structure des endpoints API}
+\label{tab:api-routes}
+\begin{tabular}{|p{3.5cm}|p{8.5cm}|}
+\hline
+\textbf{Préfixe de route} & \textbf{Fonctionnalités} \\
+\hline
+\texttt{/v1/auth/*} & Inscription, connexion, rafraîchissement de token \\
+\hline
+\texttt{/v1/profile/*} & Gestion du profil, avatar, vidéo pitch, mode anonyme \\
+\hline
+\texttt{/v1/jobs/*} & Parcours et création d'offres, métriques \\
+\hline
+\texttt{/v1/candidates/*} & Parcours des candidats (RH uniquement) \\
+\hline
+\texttt{/v1/swipe} & Enregistrement des swipes \\
+\hline
+\texttt{/v1/messages/*} & Threads, messages, recherche d'utilisateurs \\
+\hline
+\texttt{/v1/intro/*} & Introductions chaleureuses \\
+\hline
+\texttt{/v1/notifications/*} & Notifications in-app \\
+\hline
+\texttt{/v1/devices} & Enregistrement de tokens push \\
+\hline
+\texttt{/v1/rh/*} & Offres et métriques recruteur \\
+\hline
+\texttt{/v1/admin/*} & Gestion des utilisateurs (admin) \\
+\hline
+\texttt{/v1/ws} & WebSocket temps réel \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+
+Ce chapitre a permis de définir précisément les besoins fonctionnels et non fonctionnels de la plateforme TalentSwipe, d'identifier les acteurs du système et de concevoir l'architecture globale ainsi que les modélisations UML nécessaires. La base conceptuelle étant établie, le chapitre suivant présentera les choix technologiques et les étapes de réalisation du projet.

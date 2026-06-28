@@ -1,0 +1,44 @@
+\chapter*{Conclusion Générale}
+\addcontentsline{toc}{chapter}{Conclusion Générale}
+
+Le projet TalentSwipe, réalisé dans le cadre du Projet de Fin d'Année à SESAME, avait pour objectif de concevoir et développer une plateforme de matching professionnel innovante destinée au marché tunisien, en s'inspirant du modèle de swipe popularisé par les applications de rencontres.
+
+\textbf{Bilan du travail réalisé.} Au terme de ce projet, nous avons développé une solution complète et fonctionnelle composée de trois modules :
+
+\begin{itemize}
+    \item Une \textbf{application mobile Flutter} offrant l'expérience de swipe intuitive avec pile de cartes animées, feedback haptique, détection de matchs mutuels, messagerie en temps réel via WebSocket, système d'introductions chaleureuses avec crédits gamifiés, et gestion complète du profil incluant le mode anonyme ;
+    \item Un \textbf{dashboard web Angular} avec interface glassmorphisme permettant l'administration de la plateforme (gestion des utilisateurs, approbation des recruteurs) et un espace recruteur dédié (publication d'offres, métriques détaillées, suivi des matchs) ;
+    \item Un \textbf{back-end API RESTful} robuste construit avec Node.js/Express et MongoDB, intégrant l'authentification JWT avec rafraîchissement automatique, 12 modules de routes, un serveur WebSocket pour la communication temps réel, le rate limiting et la gestion de fichiers.
+\end{itemize}
+
+La plateforme intègre au total \textbf{9 modèles de données}, \textbf{8 widgets personnalisés}, plus de \textbf{25 endpoints API}, et couvre \textbf{30+ fonctionnalités} réparties sur les trois composants.
+
+\textbf{Apports du projet.} Ce projet a permis de :
+\begin{itemize}
+    \item Proposer une \textbf{approche innovante du recrutement} sur le marché tunisien, en combinant l'interaction par swipe avec des fonctionnalités sociales (introductions chaleureuses) ;
+    \item Maîtriser un \textbf{stack technologique complet} et moderne (Flutter, Node.js, Angular, MongoDB, WebSocket) ;
+    \item Développer des compétences en \textbf{architecture logicielle} multiplateforme et en \textbf{communication temps réel} ;
+    \item Acquérir une expérience pratique en \textbf{gestion de projet} agile et en développement full-stack.
+\end{itemize}
+
+\textbf{Limites identifiées.} Malgré les résultats obtenus, certaines limites subsistent :
+\begin{itemize}
+    \item Le \textbf{score d'IA} retourne actuellement une valeur aléatoire (0--100) et nécessite l'implémentation d'un véritable algorithme de recommandation basé sur les compétences, la localisation et l'expérience ;
+    \item Les \textbf{notifications push (FCM)} sont préparées mais non connectées au service Firebase ;
+    \item Le système d'\textbf{OTP/vérification email} est construit mais non intégré aux routes ;
+    \item Le dashboard web ne couvre pas l'ensemble des fonctionnalités disponibles dans l'API et l'application mobile ;
+    \item L'upload de \textbf{vidéo pitch} est simulé dans l'application mobile.
+\end{itemize}
+
+\textbf{Perspectives d'amélioration.} Plusieurs axes d'évolution sont envisagés :
+\begin{itemize}
+    \item \textbf{Intelligence artificielle} : implémenter un algorithme de matching basé sur le NLP (analyse des compétences et descriptions de postes) et le machine learning (apprentissage des préférences de swipe) ;
+    \item \textbf{Notifications push} : intégrer Firebase Cloud Messaging pour les notifications natives iOS et Android ;
+    \item \textbf{Vérification d'identité} : activer le système OTP par email et ajouter la vérification LinkedIn ;
+    \item \textbf{Analytics avancés} : tableaux de bord avec graphiques de tendances, taux de conversion, et métriques de rétention ;
+    \item \textbf{Monétisation} : système de crédits premium, abonnements recruteurs, offres sponsorisées ;
+    \item \textbf{Internationalisation} : support multilingue (français, arabe, anglais) pour élargir le marché cible ;
+    \item \textbf{Déploiement cloud} : migration vers une infrastructure cloud (AWS/GCP) avec CI/CD automatisé.
+\end{itemize}
+
+En conclusion, le projet TalentSwipe démontre la faisabilité d'une plateforme de matching professionnel par swipe adaptée au marché tunisien. Les bases fonctionnelles et techniques sont solidement établies, offrant un socle robuste pour les évolutions futures.

@@ -1,0 +1,116 @@
+\chapter{Contexte général et étude de l'existant}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+Dans ce premier chapitre, nous présenterons le cadre général dans lequel s'inscrit le projet TalentSwipe. Nous commencerons par une présentation de l'organisme d'accueil, puis nous procéderons à une recherche bibliographique et une étude comparative des solutions existantes dans le domaine du recrutement en ligne. Cette analyse nous permettra de dégager la problématique centrale et de définir les objectifs de notre projet.
+
+\section{Présentation de l'organisme d'accueil}
+
+% TODO: Remplacer par les informations réelles de votre entreprise d'accueil
+Le projet TalentSwipe a été réalisé au sein de \textbf{[Nom de l'entreprise]}, une entreprise spécialisée dans \textbf{[secteur d'activité]}. Fondée en \textbf{[année]}, l'entreprise se positionne dans le domaine du développement de solutions numériques innovantes.
+
+L'organisme d'accueil évolue dans un environnement technologique dynamique et dispose d'une équipe multidisciplinaire couvrant les domaines du développement web, mobile et back-end. Son engagement envers l'innovation et la transformation digitale a constitué un cadre propice à la réalisation de ce projet.
+
+% TODO: Ajouter un organigramme de l'entreprise si disponible
+% \begin{figure}[H]
+%   \centering
+%   \includegraphics[width=0.8\textwidth]{assets/organigramme.png}
+%   \caption{Organigramme de l'entreprise}
+%   \label{fig:organigramme}
+% \end{figure}
+
+\section{Recherche bibliographique et Étude de l'existant}
+
+Avant d'entamer la conception de TalentSwipe, une recherche bibliographique approfondie a été menée sur les concepts fondamentaux liés à notre projet. Les travaux de Roth \cite{matching} sur la théorie du matching et la stabilité des appariements ont constitué une base théorique essentielle pour la conception de notre algorithme de compatibilité. Par ailleurs, les recherches de Joel et al. \cite{tinder-model} sur l'application du machine learning à l'attraction initiale ont inspiré notre système de score IA. Les études de Tuch et al. \cite{swipe-ux} sur l'impact de la complexité visuelle et du prototypage sur l'expérience utilisateur ont guidé nos choix de design d'interface. Enfin, l'architecture REST \cite{rest} et les principes du protocole WebSocket \cite{websocket} ont orienté nos décisions techniques pour la communication en temps réel.
+
+Le marché du recrutement en ligne en Tunisie repose principalement sur des plateformes traditionnelles de type \textit{job board}. À la lumière de cette recherche documentaire, une étude comparative des solutions existantes a été menée afin d'identifier les forces, faiblesses et opportunités du marché.
+
+\subsection{Plateformes de recrutement classiques}
+
+\begin{table}[H]
+\centering
+\caption{Comparaison des principales plateformes de recrutement}
+\label{tab:comparaison-existant}
+\begin{tabular}{|p{2.5cm}|p{3cm}|p{3cm}|p{3.5cm}|}
+\hline
+\textbf{Plateforme} & \textbf{Modèle} & \textbf{Points forts} & \textbf{Limites} \\
+\hline
+LinkedIn & Réseau professionnel & Grande base d'utilisateurs, réseau social & Interface complexe, pas de matching intuitif \\
+\hline
+Keejob (Tunisie) & Job board & Adapté au marché tunisien & Interface statique, peu d'interaction \\
+\hline
+Tanitjobs (Tunisie) & Job board & Offres locales variées & Pas de système de matching, UX datée \\
+\hline
+Indeed & Agrégateur d'offres & Volume d'offres important & Approche passive, pas de gamification \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Applications de matching innovantes}
+
+Quelques solutions internationales ont introduit le concept de matching par swipe dans le recrutement :
+
+\begin{itemize}
+    \item \textbf{Job Swipe} : Application utilisant le mécanisme de swipe pour les offres d'emploi, mais limitée en fonctionnalités sociales.
+    \item \textbf{Shapr} : Réseau professionnel basé sur le swipe pour le networking, mais ne cible pas directement le recrutement.
+    \item \textbf{Bumble Bizz} : Extension professionnelle de Bumble, offrant un matching professionnel mais non spécialisée dans le recrutement.
+\end{itemize}
+
+\subsection{Synthèse et positionnement}
+
+L'analyse de l'existant révèle plusieurs constats :
+\begin{enumerate}
+    \item Les plateformes tunisiennes sont \textbf{statiques et passives}, ne proposant pas d'interactions engageantes ;
+    \item Aucune solution sur le marché tunisien n'intègre le \textbf{modèle de matching par swipe} ;
+    \item Les solutions internationales de type swipe ne sont \textbf{pas adaptées au contexte local} tunisien ;
+    \item Il existe un besoin pour une plateforme combinant \textbf{matching intuitif}, \textbf{communication en temps réel} et \textbf{fonctionnalités sociales} (introductions chaleureuses).
+\end{enumerate}
+
+\section{Problématique}
+
+Le processus de recrutement traditionnel en Tunisie souffre de plusieurs problèmes :
+
+\begin{itemize}
+    \item \textbf{Manque d'engagement} : les candidats déposent des CV sans retour, créant une frustration importante ;
+    \item \textbf{Processus chronophage} : les recruteurs doivent trier manuellement des centaines de candidatures ;
+    \item \textbf{Absence de matching intelligent} : pas de système de recommandation basé sur la compatibilité ;
+    \item \textbf{Communication fragmentée} : les échanges se font par email, sans suivi centralisé ;
+    \item \textbf{Manque de réseau} : difficulté pour les candidats d'obtenir des recommandations ou des introductions auprès de recruteurs.
+\end{itemize}
+
+La problématique centrale de ce projet est donc : \textit{Comment concevoir une plateforme de recrutement interactive et engageante qui facilite le matching entre candidats et recruteurs sur le marché tunisien, tout en intégrant des mécanismes de gamification et de communication en temps réel ?}
+
+\section{Objectifs du projet}
+
+Pour répondre à cette problématique, le projet TalentSwipe se fixe les objectifs suivants :
+
+\subsection{Objectifs fonctionnels}
+\begin{itemize}
+    \item Permettre aux candidats de \textbf{découvrir des offres d'emploi} via un système de cartes interactives (swipe) ;
+    \item Permettre aux recruteurs de \textbf{parcourir des profils de candidats} avec le même mécanisme ;
+    \item Détecter automatiquement les \textbf{matchs mutuels} et ouvrir un canal de communication ;
+    \item Offrir un système de \textbf{messagerie en temps réel} entre candidats et recruteurs ;
+    \item Implémenter un système d'\textbf{introductions chaleureuses} (Warm Introductions) ;
+    \item Fournir un \textbf{tableau de bord web} pour l'administration et la gestion RH.
+\end{itemize}
+
+\subsection{Objectifs techniques}
+\begin{itemize}
+    \item Développer une \textbf{application mobile cross-platform} avec Flutter ;
+    \item Concevoir une \textbf{API RESTful} robuste avec Node.js/Express ;
+    \item Implémenter une communication \textbf{WebSocket} pour le temps réel ;
+    \item Utiliser \textbf{MongoDB} comme base de données NoSQL ;
+    \item Assurer la \textbf{sécurité} via JWT (authentification) et le chiffrement des données.
+\end{itemize}
+
+\subsection{Objectifs organisationnels}
+\begin{itemize}
+    \item Adopter une \textbf{méthodologie agile} pour le développement itératif ;
+    \item Assurer la \textbf{qualité du code} via des conventions et des tests ;
+    \item Produire une \textbf{documentation technique} complète.
+\end{itemize}
+
+\section{Conclusion}
+
+Ce premier chapitre a permis de situer le projet TalentSwipe dans son contexte, d'analyser les solutions existantes sur le marché du recrutement et d'identifier les lacunes auxquelles notre plateforme se propose de répondre. La problématique et les objectifs étant clairement définis, le chapitre suivant se consacrera à l'analyse détaillée des besoins et à la conception architecturale de la solution.

@@ -1,0 +1,367 @@
+\chapter{Réalisation et tests}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+Ce chapitre constitue le volet pratique de notre projet. Nous y présenterons l'environnement de travail matériel et logiciel utilisé, les choix technologiques justifiés pour chaque composant de la plateforme, puis la réalisation détaillée des différents modules de TalentSwipe. Nous conclurons par les tests effectués pour valider le bon fonctionnement de l'ensemble de la solution.
+
+\section{Environnement de travail}
+
+\subsection{Environnement matériel}
+Le développement du projet a été réalisé sur l'environnement suivant :
+\begin{itemize}
+    \item \textbf{Poste de développement} : PC portable avec processeur multi-cœur, 8+ Go RAM
+    \item \textbf{Système d'exploitation} : Windows (développement principal)
+    \item \textbf{Appareils de test} : Émulateurs Android/iOS, navigateurs web modernes
+\end{itemize}
+
+\subsection{Environnement logiciel}
+
+\begin{table}[H]
+\centering
+\caption{Outils et technologies utilisés}
+\label{tab:outils}
+\begin{tabular}{|p{3.5cm}|p{3cm}|p{5.5cm}|}
+\hline
+\textbf{Outil / Technologie} & \textbf{Version} & \textbf{Utilisation} \\
+\hline
+Flutter / Dart & Latest & Framework de développement mobile cross-platform \\
+\hline
+Node.js & Latest & Runtime JavaScript côté serveur \\
+\hline
+Express & 5.x & Framework web minimaliste pour Node.js \\
+\hline
+MongoDB & Latest & Base de données NoSQL orientée documents \\
+\hline
+Mongoose & 9.x & ODM (Object Document Mapping) pour MongoDB \\
+\hline
+Angular & 21.x & Framework web pour le dashboard \\
+\hline
+Visual Studio Code & Latest & Éditeur de code principal \\
+\hline
+Git & Latest & Système de contrôle de version \\
+\hline
+Postman & Latest & Test et documentation des API \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Choix technologiques}
+
+\subsection{Application mobile --- Flutter}
+
+Le choix de \textbf{Flutter} \cite{flutter} comme framework mobile est motivé par :
+\begin{itemize}
+    \item \textbf{Cross-platform} : un seul codebase Dart pour iOS et Android ;
+    \item \textbf{Performance native} : compilation en code natif ARM, animations à 60 FPS ;
+    \item \textbf{Hot Reload} : développement rapide avec rechargement instantané ;
+    \item \textbf{Écosystème riche} : packages matures (Dio pour HTTP, \texttt{flutter\_secure\_storage}, WebSocket).
+\end{itemize}
+
+L'application utilise les dépendances suivantes :
+\begin{itemize}
+    \item \textbf{Dio} : client HTTP avec intercepteurs pour le rafraîchissement automatique des tokens JWT ;
+    \item \textbf{flutter\_secure\_storage} : stockage chiffré des tokens d'authentification ;
+    \item \textbf{web\_socket\_channel} : communication WebSocket temps réel.
+\end{itemize}
+
+\subsection{Back-end --- Node.js / Express}
+
+Le back-end repose sur \textbf{Node.js} \cite{nodejs} et \textbf{Express} \cite{express} :
+\begin{itemize}
+    \item \textbf{Architecture non-bloquante} : idéale pour les connexions WebSocket simultanées ;
+    \item \textbf{Écosystème NPM} : large choix de packages (JWT, Multer, Nodemailer) ;
+    \item \textbf{JavaScript full-stack} : cohérence avec le front-end Angular.
+\end{itemize}
+
+\subsection{Base de données --- MongoDB}
+
+\textbf{MongoDB} \cite{mongodb} a été choisi pour :
+\begin{itemize}
+    \item \textbf{Schéma flexible} : adapté aux profils utilisateurs avec des champs variés ;
+    \item \textbf{Format JSON natif} : compatibilité naturelle avec Node.js et les API REST ;
+    \item \textbf{Scalabilité horizontale} : préparation pour la montée en charge ;
+    \item \textbf{Requêtes riches} : agrégations pour les métriques et les filtres.
+\end{itemize}
+
+\subsection{Dashboard web --- Angular}
+
+Le dashboard administratif est développé avec \textbf{Angular} \cite{angular} :
+\begin{itemize}
+    \item \textbf{Standalone components} : architecture moderne sans NgModules ;
+    \item \textbf{Angular Signals} : gestion d'état réactive et performante ;
+    \item \textbf{TypeScript} : typage statique pour la maintenabilité ;
+    \item \textbf{Design glassmorphisme} : interface moderne avec thème sombre et police Outfit.
+\end{itemize}
+
+\subsection{Communication temps réel --- WebSocket}
+
+Le protocole \textbf{WebSocket} \cite{websocket} est utilisé pour :
+\begin{itemize}
+    \item \textbf{Messagerie instantanée} : réception des messages sans polling ;
+    \item \textbf{Notifications de match} : alerte immédiate lors d'un match mutuel ;
+    \item \textbf{Présence en ligne} : suivi du statut de connexion (timeout 60 secondes) ;
+    \item \textbf{Multi-device} : support de connexions simultanées par utilisateur ;
+    \item \textbf{Heartbeat} : ping serveur toutes les 30 secondes pour maintenir la connexion.
+\end{itemize}
+
+\section{Réalisation}
+
+\subsection{Module d'authentification et d'onboarding}
+
+L'onboarding de TalentSwipe est conçu pour être fluide et engageant :
+
+\begin{enumerate}
+    \item \textbf{Splash Screen} : affiche le logo « T » avec un dégradé et vérifie automatiquement la validité du token JWT stocké via \texttt{GET /profile/me}
+    \item \textbf{Sélection du mode} : deux cartes interactives permettent de choisir entre le mode Candidat (teal) et Recruteur/RH (violet)
+    \item \textbf{Formulaire d'inscription} : sélection d'avatar parmi 5 robots DiceBear, champs adaptés au mode choisi
+    \item \textbf{Validation} : format email, mot de passe $\geq$ 6 caractères, nom requis, entreprise requise pour les recruteurs
+\end{enumerate}
+
+% TODO: Ajouter des captures d'écran de l'onboarding
+% \begin{figure}[H]
+%   \centering
+%   \includegraphics[width=0.3\textwidth]{assets/screen-splash.png}
+%   \hfill
+%   \includegraphics[width=0.3\textwidth]{assets/screen-mode.png}
+%   \hfill
+%   \includegraphics[width=0.3\textwidth]{assets/screen-register.png}
+%   \caption{Écrans d'onboarding : Splash, Sélection du mode, Inscription}
+%   \label{fig:onboarding}
+% \end{figure}
+
+\subsection{Module de swipe et matching}
+
+Le cœur de l'application repose sur un système de cartes empilées avec gestes personnalisés :
+
+\begin{itemize}
+    \item \textbf{Stack de 3 cartes} avec effet de profondeur (décalage et échelle)
+    \item \textbf{Seuil de swipe} : 80 pixels de déplacement pour valider un geste
+    \item \textbf{Animation de vol} : 320 ms pour la sortie de la carte
+    \item \textbf{Feedback haptique} : vibration lors du swipe
+    \item \textbf{Overlays dynamiques} : « OUI » en vert/teal pour le swipe droit, « PASS » en rose pour le swipe gauche
+    \item \textbf{Boutons d'action} : Pass (X), Super-like (étoile), Match (cœur)
+\end{itemize}
+
+% TODO: Ajouter des captures d'écran du swipe
+% \begin{figure}[H]
+%   \centering
+%   \includegraphics[width=0.3\textwidth]{assets/screen-swipe.png}
+%   \hfill
+%   \includegraphics[width=0.3\textwidth]{assets/screen-swipe-right.png}
+%   \hfill
+%   \includegraphics[width=0.3\textwidth]{assets/screen-match.png}
+%   \caption{Écrans de swipe : Pile de cartes, Swipe droit, Écran de match}
+%   \label{fig:swipe}
+% \end{figure}
+
+Lorsqu'un match est détecté, un écran de célébration en plein écran s'affiche avec :
+\begin{itemize}
+    \item Effet de confettis multicolores (teal, violet, orange, rose, blanc)
+    \item Animations de scale (elastic out) et de fondu
+    \item Texte gradient « C'est un Match ! »
+    \item Score d'IA du match
+    \item Actions : « Envoyer un message » ou « Continuer à swiper »
+\end{itemize}
+
+\subsection{Module de messagerie}
+
+La messagerie intègre une communication en temps réel complète :
+
+\begin{itemize}
+    \item \textbf{Liste des threads} : triée par dernier message, avec avatar, nom, aperçu et badge non lu
+    \item \textbf{Recherche d'utilisateurs} : recherche par nom avec masquage des profils anonymes
+    \item \textbf{Interface de chat} : bulles de messages stylisées (teal pour les messages envoyés, sombre pour les reçus), défilement automatique
+    \item \textbf{Envoi optimiste} : le message apparaît immédiatement dans l'interface avant la confirmation serveur
+    \item \textbf{Temps réel} : les nouveaux messages sont reçus via WebSocket sans aucun polling
+\end{itemize}
+
+% TODO: Ajouter des captures d'écran de la messagerie
+% \begin{figure}[H]
+%   \centering
+%   \includegraphics[width=0.35\textwidth]{assets/screen-threads.png}
+%   \hfill
+%   \includegraphics[width=0.35\textwidth]{assets/screen-chat.png}
+%   \caption{Écrans de messagerie : Liste des conversations et Chat}
+%   \label{fig:messagerie}
+% \end{figure}
+
+\subsection{Module d'introductions chaleureuses}
+
+Ce module innovant permet aux utilisateurs de recommander des contacts :
+
+\begin{enumerate}
+    \item L'utilisateur consulte la liste des recruteurs disponibles avec leurs connexions mutuelles
+    \item Il sélectionne un ami à recommander via un sélecteur en bottom sheet avec recherche
+    \item Il ajoute une note personnalisée de recommandation
+    \item L'introduction est envoyée au recruteur qui peut l'accepter ou la refuser
+    \item En cas d'acceptation, l'introducteur reçoit +50 crédits TalentSwipe
+\end{enumerate}
+
+\subsection{Module profil}
+
+Le profil utilisateur comprend :
+
+\begin{itemize}
+    \item \textbf{En-tête} : SliverAppBar avec dégradé, avatar circulaire avec bordure en sweep gradient et initiales
+    \item \textbf{Statistiques} : score IA (\%), crédits TalentSwipe, nombre de matchs
+    \item \textbf{Compétences} : tags sous forme de chips avec ajout/suppression dynamique
+    \item \textbf{Vidéo pitch} : carte de statut avec upload (préparé)
+    \item \textbf{Mode anonyme} : toggle pour masquer son identité
+    \item \textbf{Crédits} : carte d'affichage avec possibilité d'en obtenir davantage
+    \item \textbf{Changement de mode} : bascule entre candidat et recruteur
+\end{itemize}
+
+\subsection{Dashboard web --- Administration}
+
+Le dashboard administrateur développé en Angular offre :
+
+\begin{itemize}
+    \item \textbf{Tableau des utilisateurs} : avatar (DiceBear fallback), nom, date de création, mode, email, détails professionnels, statut
+    \item \textbf{Filtres par onglets} : Tous / Candidats / Recruteurs RH avec compteurs en temps réel
+    \item \textbf{Recherche client-side} : filtre par nom, prénom, email, entreprise
+    \item \textbf{Approbation RH} : bouton pour approuver les comptes recruteurs en attente
+    \item \textbf{Design} : thème glassmorphisme sombre avec accents de couleur
+\end{itemize}
+
+\subsection{Dashboard web --- Espace Recruteur}
+
+L'espace recruteur dans le dashboard web permet :
+
+\begin{itemize}
+    \item \textbf{Sidebar des offres} : liste des offres avec rôle, localisation et nombre de vues
+    \item \textbf{Métriques par offre} : 4 cartes statistiques (Vues, Likes, Passes, Matchs)
+    \item \textbf{Onglets détaillés} : Matchs, Likes, Passes avec avatar et informations candidat
+    \item \textbf{Publication d'offres} : formulaire modal (rôle, description, localisation, salaire, remote, tags)
+\end{itemize}
+
+% TODO: Ajouter des captures d'écran du dashboard
+% \begin{figure}[H]
+%   \centering
+%   \includegraphics[width=0.9\textwidth]{assets/screen-admin-dashboard.png}
+%   \caption{Dashboard administrateur}
+%   \label{fig:admin-dashboard}
+% \end{figure}
+
+\section{Sécurité}
+
+Les mécanismes de sécurité implémentés dans TalentSwipe incluent :
+
+\begin{table}[H]
+\centering
+\caption{Mécanismes de sécurité}
+\label{tab:securite}
+\begin{tabular}{|p{3.5cm}|p{8.5cm}|}
+\hline
+\textbf{Mécanisme} & \textbf{Détails} \\
+\hline
+Authentification JWT & Tokens d'accès (15 min) + tokens de rafraîchissement (30 jours) \cite{jwt} \\
+\hline
+Stockage sécurisé & Tokens stockés via \texttt{flutter\_secure\_storage} (Keychain iOS, Keystore Android) \\
+\hline
+Middleware d'autorisation & Vérification du Bearer token, extraction de l'utilisateur, gate d'approbation RH \\
+\hline
+Rate Limiting & 100 swipes par utilisateur par heure (mémoire in-process) \\
+\hline
+Validation des uploads & Avatar : max 5 Mo (jpg/png/webp), Vidéo : max 50 Mo (mp4/mov/webm) \\
+\hline
+CORS & Politique d'origines croisées configurée \\
+\hline
+Hashage des mots de passe & Utilisation de bcrypt pour le stockage sécurisé \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Tests et validation}
+
+\subsection{Tests fonctionnels}
+
+Les fonctionnalités de TalentSwipe ont été validées par des tests manuels couvrant les scénarios suivants :
+
+\begin{table}[H]
+\centering
+\caption{Résultats des tests fonctionnels}
+\label{tab:tests-fonctionnels}
+\begin{tabular}{|p{4cm}|p{5cm}|p{2cm}|}
+\hline
+\textbf{Fonctionnalité} & \textbf{Scénario de test} & \textbf{Résultat} \\
+\hline
+Inscription candidat & Remplir tous les champs, vérifier la création du compte & Validé \\
+\hline
+Inscription RH & Remplir avec entreprise, vérifier le statut « en attente » & Validé \\
+\hline
+Connexion & Email/mot de passe corrects et incorrects & Validé \\
+\hline
+Swipe droit & Swiper à droite, vérifier l'enregistrement du swipe & Validé \\
+\hline
+Match mutuel & Deux swipes droits réciproques, vérifier le match & Validé \\
+\hline
+Envoi de message & Envoyer un message dans un thread, vérifier la réception & Validé \\
+\hline
+WebSocket temps réel & Envoyer un message, vérifier la réception instantanée & Validé \\
+\hline
+Introduction chaleureuse & Envoyer une intro, vérifier la notification & Validé \\
+\hline
+Approbation admin & Approuver un compte RH, vérifier l'accès & Validé \\
+\hline
+Mode anonyme & Activer le mode, vérifier le masquage du profil & Validé \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Tests API}
+
+Les endpoints de l'API ont été testés individuellement via \textbf{Postman} :
+
+\begin{itemize}
+    \item Vérification des codes de réponse HTTP (200, 201, 400, 401, 403, 404, 413, 500)
+    \item Validation du format JSON des réponses
+    \item Test des cas d'erreur (token expiré, champs manquants, permissions insuffisantes)
+    \item Vérification du rate limiting (swipe au-delà de 100/heure)
+    \item Test du endpoint de santé (\texttt{GET /health})
+\end{itemize}
+
+\subsection{Tests d'intégration}
+
+Les tests d'intégration ont couvert les flux complets :
+
+\begin{enumerate}
+    \item \textbf{Flux d'inscription $\rightarrow$ matching} : inscription candidat, inscription RH, approbation admin, publication d'offre, swipe candidat, swipe RH, vérification du match
+    \item \textbf{Flux de messagerie} : match $\rightarrow$ création de thread $\rightarrow$ envoi de messages $\rightarrow$ réception WebSocket
+    \item \textbf{Flux d'introduction} : sélection recruteur $\rightarrow$ choix ami $\rightarrow$ envoi intro $\rightarrow$ acceptation $\rightarrow$ crédits attribués
+\end{enumerate}
+
+\subsection{Matrice de couverture multiplateforme}
+
+\begin{table}[H]
+\centering
+\caption{Couverture fonctionnelle par plateforme}
+\label{tab:couverture}
+\begin{tabular}{|p{4cm}|c|c|c|}
+\hline
+\textbf{Fonctionnalité} & \textbf{API} & \textbf{Mobile} & \textbf{Web} \\
+\hline
+Inscription & \checkmark & \checkmark & --- \\
+\hline
+Connexion & \checkmark & \checkmark & \checkmark \\
+\hline
+Swipe / Matching & \checkmark & \checkmark & --- \\
+\hline
+Messagerie temps réel & \checkmark & \checkmark & --- \\
+\hline
+Introductions chaleureuses & \checkmark & \checkmark & --- \\
+\hline
+Profil / Mode anonyme & \checkmark & \checkmark & --- \\
+\hline
+Publication d'offres (RH) & \checkmark & \checkmark & \checkmark \\
+\hline
+Métriques RH & \checkmark & --- & \checkmark \\
+\hline
+Administration & \checkmark & --- & \checkmark \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+
+Ce chapitre a présenté en détail l'environnement technique, les choix technologiques justifiés, les principales étapes de réalisation des différents modules de TalentSwipe, ainsi que les tests effectués pour valider le bon fonctionnement de la plateforme. Les résultats des tests confirment que l'ensemble des fonctionnalités développées répondent aux besoins identifiés dans le chapitre précédent.
